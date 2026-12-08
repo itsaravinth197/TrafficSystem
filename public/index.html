@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligent Traffic Control Simulation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Control Panel -->
+        <aside class="control-panel">
+            <div class="panel-header">
+                <h1>Traffic Control Dashboard</h1>
+            </div>
+
+            <section class="controls-section">
+                <h2>Simulation Controls</h2>
+                <div class="button-group">
+                    <button id="btn-next-step" class="btn btn-primary" aria-label="Next Step"
+                        title="Advance simulation by 1 step (Space)">Next Step</button>
+                    <button id="btn-reset" class="btn btn-secondary" aria-label="Reset Simulation"
+                        title="Clear all state and start over (R)">Reset</button>
+                </div>
+                <div class="control-row">
+                    <label class="toggle-switch" title="Auto-Play (A)">
+                        <input type="checkbox" id="toggle-autoplay">
+                        <span class="slider round"></span>
+                    </label>
+                    <span class="toggle-label">Auto-Play</span>
+                </div>
+                <div class="control-row stacked">
+                    <label for="slider-speed">Simulation Speed (ms)</label>
+                    <input type="range" id="slider-speed" min="100" max="2000" step="100" value="500">
+                    <span id="speed-display">500 ms</span>
+                </div>
+            </section>
+
+            <section class="controls-section road-config-section">
+                <h2>Road Configuration</h2>
+                <div class="road-selector">
+                    <button class="tab-btn active" data-road="0">North</button>
+                    <button class="tab-btn" data-road="1">South</button>
+                    <button class="tab-btn" data-road="2">East</button>
+                    <button class="tab-btn" data-road="3">West</button>
+                </div>
+
+                <div id="road-config-forms">
+                    <!-- Config forms generated via JS -->
+                </div>
+            </section>
+        </aside>
+
+        <!-- Main Visualization -->
+        <main class="visualization-area">
+            <!-- Metrics Panel -->
+            <section class="metrics-panel glass">
+                <h2>System Metrics</h2>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <span class="metric-label">Step</span>
+                        <span class="metric-value" id="metric-step">0</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-label">Total Vehicles</span>
+                        <span class="metric-value" id="metric-total">0</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-label">Avg Wait</span>
+                        <span class="metric-value" id="metric-wait">0.0</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-label">Efficiency</span>
+                        <span class="metric-value" id="metric-efficiency">100%</span>
+                    </div>
+                </div>
+
+                <div class="alerts-container" id="alerts-container">
+                    <!-- Alerts will appear here -->
+                </div>
+            </section>
+
+            <!-- Heatmap Grid -->
+            <section class="heatmap-section">
+                <div class="heatmap-title-bar">
+                    <h2>Traffic Heatmap (Current Step)</h2>
+                </div>
+                <div class="heatmap-grid">
+                    <!-- North -->
+                    <div class="heatmap-cell" id="cell-North" tabindex="0" role="region" aria-label="North road status">
+                        <div class="cell-header">
+                            <h3>North</h3>
+                            <div class="signal-badge" id="signal-North">🔴</div>
+                        </div>
+                        <div class="cell-body">
+                            <div class="vehicle-count" id="count-North">20</div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar" id="bar-North" style="width: 20%;"></div>
+                            </div>
+                            <div class="cell-stats">
+                                <span>Score: <b id="score-North">0.0</b></span>
+                                <span>Wait: <b id="wait-North">0</b></span>
+                            </div>
+                        </div>
+                        <div class="cell-footer indicators" id="indicators-North"></div>
+                    </div>
+
+                    <!-- South -->
+                    <div class="heatmap-cell" id="cell-South" tabindex="0" role="region" aria-label="South road status">
+                        <div class="cell-header">
+                            <h3>South</h3>
+                            <div class="signal-badge" id="signal-South">🔴</div>
+                        </div>
+                        <div class="cell-body">
+                            <div class="vehicle-count" id="count-South">30</div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar" id="bar-South" style="width: 30%;"></div>
+                            </div>
+                            <div class="cell-stats">
+                                <span>Score: <b id="score-South">0.0</b></span>
+                                <span>Wait: <b id="wait-South">0</b></span>
+                            </div>
+                        </div>
+                        <div class="cell-footer indicators" id="indicators-South"></div>
+                    </div>
+
+                    <!-- East -->
+                    <div class="heatmap-cell" id="cell-East" tabindex="0" role="region" aria-label="East road status">
+                        <div class="cell-header">
+                            <h3>East</h3>
+                            <div class="signal-badge" id="signal-East">🔴</div>
+                        </div>
+                        <div class="cell-body">
+                            <div class="vehicle-count" id="count-East">15</div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar" id="bar-East" style="width: 15%;"></div>
+                            </div>
+                            <div class="cell-stats">
+                                <span>Score: <b id="score-East">0.0</b></span>
+                                <span>Wait: <b id="wait-East">0</b></span>
+                            </div>
+                        </div>
+                        <div class="cell-footer indicators" id="indicators-East"></div>
+                    </div>
+
+                    <!-- West -->
+                    <div class="heatmap-cell" id="cell-West" tabindex="0" role="region" aria-label="West road status">
+                        <div class="cell-header">
+                            <h3>West</h3>
+                            <div class="signal-badge" id="signal-West">🔴</div>
+                        </div>
+                        <div class="cell-body">
+                            <div class="vehicle-count" id="count-West">25</div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar" id="bar-West" style="width: 25%;"></div>
+                            </div>
+                            <div class="cell-stats">
+                                <span>Score: <b id="score-West">0.0</b></span>
+                                <span>Wait: <b id="wait-West">0</b></span>
+                            </div>
+                        </div>
+                        <div class="cell-footer indicators" id="indicators-West"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Error Modal -->
+    <div id="error-modal" class="modal">
+        <div class="modal-content glass">
+            <h2 class="error-title">Simulation Error</h2>
+            <p id="error-message"></p>
+            <p id="error-road"></p>
+            <button id="btn-dismiss-error" class="btn btn-secondary">Dismiss</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

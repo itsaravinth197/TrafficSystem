@@ -1,0 +1,215 @@
+\documentclass[12pt,a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{setspace}
+\usepackage{titlesec}
+\geometry{a4paper, margin=1in}
+
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries}{\chaptertitlename\ \thechapter}{20pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{-50pt}{40pt}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \vspace*{1cm}
+    
+    {\large \textbf{UCS3212 -- Fundamentals and Practice of Software Development}}\\[1cm]
+    
+    {\large \textbf{A PROJECT REPORT}}\\[1cm]
+    
+    {\LARGE \textbf{INTELLIGENT TRAFFIC CONTROL SIMULATION SYSTEM}}\\[2cm]
+    
+    \textbf{Submitted By:}\\[0.5cm]
+    Avantheka S -- 3122245001027\\
+    Aakash B -- 3122245001003\\
+    Bharath K -- 3122245001030\\[2cm]
+    
+    \textbf{Department of Computer Science and Engineering}\\[0.5cm]
+    \textbf{Sri Sivasubramaniya Nadar College of Engineering}\\
+    (An Autonomous Institution, Affiliated to Anna University)\\
+    Kalavakkam -- 603110\\[1cm]
+    April 2025
+    
+\end{titlepage}
+
+\pagenumbering{roman}
+\addcontentsline{toc}{chapter}{BONAFIDE CERTIFICATE}
+\begin{center}
+    \Large \textbf{Sri Sivasubramaniya Nadar College of Engineering}\\
+    \large (An Autonomous Institution, Affiliated to Anna University)\\[1cm]
+    \Large \textbf{BONAFIDE CERTIFICATE}
+\end{center}
+\vspace{1cm}
+\noindent Certified that this project report titled ``Intelligent Traffic Control Simulation System'' is the bonafide work of Aakash B (3122245001003), Avantheka S (3122245001027), and Bharath K (3122245001030) who carried out the project work in the course UCS3212 -- Fundamentals and Practice of Software Development during the academic year 2024--2025.
+
+\vspace{3cm}
+\noindent
+Internal Examiner \hfill External Examiner\\
+\vspace{1cm}\\
+Date:
+
+\newpage
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+The Intelligent Traffic Control Simulation System developed for the UCS3212 course is an advanced and comprehensive solution designed to enhance urban traffic management. It utilizes a visually impressive web-based graphical user interface (GUI) built with HTML5, CSS3, and Vanilla JavaScript, providing an intuitive and interactive platform for managing various intersection functions, including adaptive smart signal control, dynamic green light allocation, real-time emergency overrides, and deadlock resolution. The system features a deterministic backend algorithm written in C that efficiently handles different priority states, such as emergency vehicles (ambulances, fire trucks) and VIPs, ensuring proper precedence and timely execution. It also incorporates intelligent starvation prevention and deadlock detection, maintaining optimal traffic flow and preventing system lockups. The middleware node.js server securely bridges the frontend dashboard with the stateless C simulation engine, ensuring rapid real-time updates. In addition to these core functionalities, the system includes robust real-time event management capable of responding to pedestrian crossings, accidents, and queue spillbacks by automatically adjusting congestion scores and signal timings. The system architecture emphasizes strong software engineering principles, such as modular design, efficient state parsing via JSON, and event-driven programming, which contribute to the system's reliability and scalability. Despite the backend being developed in C for maximum performance, the system maintains a high level of user-friendliness through the modern dashboard interface, which is responsive and easy to navigate. The system is capable of handling real-time updates, displaying detailed traffic metrics, and offering interactive control tools, all while ensuring optimal performance for complex traffic intersection scenarios.
+
+\tableofcontents
+
+\newpage
+\pagenumbering{arabic}
+
+\chapter{INTRODUCTION}
+\section{Project Background}
+Modern urban intersections represent some of the most complex operational environments in city planning, facing unprecedented challenges in managing vehicle operations efficiently and safely. These challenges have intensified due to growing urban populations and a substantial increase in daily vehicular traffic, with major intersections now handling thousands of vehicles daily. Despite this growth, cities often operate with constrained road capacities, while physical expansion is frequently restricted by geographic, environmental, and budgetary constraints. Traditional approaches to traffic management, which rely heavily on fixed-time signal cycles, have proven inadequate in addressing these challenges. They struggle to process the volume and complexity of data required for optimal dynamic decision-making, respond rapidly to disruptions such as accidents, emergency vehicles, or pedestrian surges, and optimize resource allocation across multiple competing priorities. Our Intelligent Traffic Control Simulation System addresses these limitations through comprehensive automation and adaptive control. The system integrates real-time data to minimize wait times, optimize utilization of intersection capacity, ensure strict prioritization for emergency vehicles, and enable agile response to operational disruptions. This system represents a paradigm shift from reactive to proactive traffic management, providing operators with the tools needed to maintain operational excellence despite growing congestion pressures.
+
+\section{System Objectives}
+The Intelligent Traffic Control Simulation System was developed as a comprehensive and scalable solution with several core objectives: providing a centralized platform for efficient traffic monitoring, integrating intelligent algorithms for optimized signal scheduling, starvation prevention, and emergency override management, enabling real-time monitoring and dynamic adjustments, and offering a user-friendly web-based dashboard for operational staff. The system architecture prioritizes modularity to accommodate the diverse operational requirements of intersections of varying sizes and complexities. By consolidating disparate sensory inputs into a unified platform, the system optimizes wait times and maximizes throughput. Real-time monitoring capabilities allow operational staff to maintain complete situational awareness and implement proactive manual overrides if necessary. 
+
+\section{Scope}
+The Intelligent Traffic Control Simulation System encompasses the design, development, implementation, and maintenance of a comprehensive software solution for modern traffic operations management. This includes the creation of a deterministic stateless backend in C, a Node.js Express middleware for managing inputs/outputs, and a rich frontend dashboard. The functional scope covers end-to-end signal scheduling across all directions, sophisticated deadlock detection and starvation prevention algorithms, real-time emergency overrides for ambulances and fire trucks, and handling of weather/accident disruptions. The project additionally includes thorough visualization and metric tracking capabilities, while explicitly excluding physical hardware implementation and real-world camera sensor integrations beyond the scope of simulation.
+
+\chapter{PROBLEM STATEMENT}
+\section{Core Challenges}
+Modern traffic management must simultaneously coordinate multiple directions and vehicle types, each with stringent operational constraints. Signal management presents significant challenges due to the limited throughput of roads, which must accommodate different vehicle types with specific priorities. Emergency vehicles introduce additional complexity, requiring immediate overriding of standard signals without causing cascading gridlock. Handling pedestrians and unexpected accidents compounds these difficulties. The complexity increases exponentially during peak traffic periods when road utilization approaches maximum capacity, leaving minimal flexibility to absorb unexpected events.
+
+\section{Manual System Limitations}
+Traditional fixed-time scheduling systems struggle to effectively manage these complexities. The static approach proves inherently inefficient, being unable to adapt to real-time traffic volumes. Static timers frequently achieve suboptimal resource utilization. When disruptions occur, such as an ambulance arriving at a red light, traditional systems without smart detection cause life-threatening delays. Furthermore, manual interventions are slow and lack the holistic data processing capability required for an entire city grid.
+
+\section{Solution Requirements}
+Our automated Intelligent Traffic Control Simulation System directly addresses these challenges through an integrated technological approach. The solution combines real-time congestion data, emergency status, and pedestrian activity into a single cohesive decision-making engine. Advanced deterministic algorithms process all operational constraints to generate optimal green light allocations. The system incorporates real-time adjustment capabilities, enabling immediate response to operational changes, and an intuitive dashboard to visualize the real-time flow and metrics.
+
+\chapter{EXPLORATION OF PROBLEM STATEMENT}
+\section{Research Methodology}
+Our research employed a rigorous approach to capture the full complexity of modern traffic operations. We mapped complete workflow ecosystems from traffic control centers. Second, we executed a systematic evaluation of existing adaptive traffic systems, analyzing functional specifications through technical benchmarking. This analysis revealed significant gaps in current solutions, particularly in deadlock recovery and starvation prevention. Third, we structured our requirements around standard municipal traffic policies. 
+
+\section{Key Findings}
+The research yielded transformative insights that shaped our traffic prioritization framework. We established a multi-tier hierarchy that accounts for distinct priority factors, ranging from emergency status to regular traffic volume. Our intersection analysis uncovered key constraint categories, including queue spillbacks and starvation periods. These findings directly informed the development of our system's adaptive learning algorithms and deadlock reduction mechanisms.
+
+\section{Technical Requirements}
+The technical architecture was designed to meet demanding operational requirements. Performance specifications were established to handle the continuous computational demands of real-time traffic updates, with benchmarks requiring sub-millisecond response times for the C backend simulation engine. The reliability framework ensures accurate JSON parsing and error logging. The presentation layer must render smooth UI transitions, heatmaps, and data metrics without browser lag.
+
+\chapter{LIMITATIONS OF PROBLEM STATEMENT}
+\section{Commercial System Analysis}
+Proprietary traffic management solutions typically come with exorbitant acquisition costs and rigid architectures that make them exceedingly difficult to customize for varied intersections. Furthermore, their reliance on proprietary hardware sensors restricts interoperability.
+
+\section{Open Source Alternatives}
+Open-source alternatives, while accessible, often provide only partial functionality, focusing on basic traffic flow without sophisticated emergency or deadlock handling. Inadequate documentation and outdated tech stacks severely limit scalability.
+
+\section{Our Solution's Advantages}
+Our Intelligent Traffic System provides truly comprehensive operational integration by combining adaptive signal timing, emergency overrides, and deadlock prevention into a single cohesive platform. Built on modern architectural principles (Node.js/Vanilla JS) with a high-performance C backend, it offers both exceptional reliability and adaptability. 
+
+\chapter{SYSTEM ARCHITECTURE OVERVIEW}
+\section{Architecture Diagram with Explanation}
+The Intelligent Traffic Control Simulation System employs a robust three-tier architecture designed for scalability, maintainability, and efficient data processing. 
+
+\section{Core Layer}
+The foundation of our system is the high-performance C executable (\texttt{traffic.exe}). It contains carefully designed data structures for Roads, Queues, and global Simulation State. It operates completely statelessly, taking input via \texttt{stdin} and returning output via \texttt{stdout}.
+
+\section{Business Logic Layer}
+This middle layer consists of the Node.js Express server (\texttt{server.js}). It spawns the C engine as a child process, manages API routing, parses JSON payloads, handles errors securely, and serves static files to the frontend.
+
+\section{Presentation Layer}
+The user-facing components provide intuitive access to complex functionality. Our HTML5/CSS3 frontend offers a visually rich dashboard. It visualizes the intersection dynamically, displays real-time metrics (congestion index, queue warnings), and allows manual injection of emergencies, accidents, and pedestrians.
+
+\section{Data Flow}
+The frontend sends state updates and requests via HTTP POST to the Express server. The server serializes this to JSON, pipes it to the C executable's \texttt{stdin}, and awaits processing. The C program executes its deterministic step, outputs JSON to \texttt{stdout}, which the server relays back to the frontend to trigger UI state updates.
+
+\chapter{SYSTEM MODULE FLOWCHARTS}
+\section{Signal Control Module}
+This module evaluates congestion across all directions and adaptively adjusts green light phases to maximize throughput.
+
+\section{Emergency Management Module}
+This module handles overrides for Ambulances, Fire Trucks, and VIPs, ensuring immediate right-of-way while safely stopping opposing traffic.
+
+\section{Deadlock Detection Module}
+Detects gridlock scenarios and automatically enforces a 50\% capacity reduction recovery protocol to clear the intersection.
+
+\section{Starvation Prevention Module}
+Tracks waiting times and forces a green light if a road has been starved for more than 5 consecutive steps.
+
+\section{Real-Time Events Module}
+Processes user-injected anomalies such as accidents (halves congestion scores) and pedestrian crossings (increases congestion weights).
+
+\section{Dashboard Display Module}
+Renders the 2D intersection, signal lights, vehicle movement indicators, and visual alerts in the browser.
+
+\section{Monitoring \& Alert Module}
+Analyzes queue capacities and displays real-time warning banners for spillbacks and high traffic density.
+
+\section{Middleware Server Module}
+The Node.js Express application that orchestrates the HTTP lifecycle and process execution.
+
+\section{Data Processing Module}
+The C backend logic handling the serialization and deserialization of the JSON state.
+
+\section{Reporting \& Metrics Module}
+Calculates and updates continuous statistics such as the global Congestion Index and individual road queues.
+
+\chapter{MODULES AND CONSTRAINTS}
+\section{Signal Control Module}
+The Signal Control Module is the central component that determines the green light phase. It requires a valid JSON state input and processes congestion thresholds. If no emergency is present, it allocates the green light to the direction with the highest demand.
+
+\section{Emergency Management Module}
+Overrides all other logic. When an emergency boolean is true for a specific direction, this module instantly locks all other signals to red and forces the target signal to green until the emergency clears.
+
+\section{Deadlock Detection Module}
+Maintains intersection fluidity. It constantly checks if the total congestion exceeds a critical threshold. If true, it throttles incoming traffic allowances to allow the queues to drain.
+
+\section{Starvation Prevention Module}
+Ensures fairness. It tracks how many cycles a road has waited. If the counter exceeds the starvation limit (5), it forces a green phase regardless of the current optimal flow algorithm.
+
+\section{Real-Time Events Module}
+Manages unexpected variables. Accidents and pedestrian parameters are simulated dynamically, altering the effective weight of the roads in the signal control calculations.
+
+\section{Dashboard Display Module}
+The UI must handle updates asynchronously without blocking the main browser thread. It uses DOM manipulation to update elements based on the polling interval.
+
+\section{Monitoring \& Alert Module}
+Provides visual feedback. If a road's queue exceeds 80\% capacity, a spillback warning is triggered on the dashboard.
+
+\section{Middleware Server Module}
+Acts as a security and performance buffer. It enforces timeouts on the C process to prevent server hangs and sanitizes inputs.
+
+\section{Data Processing Module}
+Written in C, it must be highly optimized. It uses strict memory management and standard library JSON parsing or equivalent string matching to prevent memory leaks.
+
+\section{Reporting \& Metrics Module}
+Outputs numerical data to the frontend for historical graphing or immediate display, giving operators insight into the efficiency of the algorithm.
+
+\chapter{IMPLEMENTATIONS}
+\section{Data Organization}
+Data is organized in a structured JSON schema. The primary \texttt{state} object contains a \texttt{roads} array. Each road object tracks its \texttt{name}, \texttt{congestion}, \texttt{hasEmergency}, \texttt{hasAccident}, \texttt{hasPedestrians}, and \texttt{starvationCounter}. Global variables track the \texttt{currentGreen} road and the \texttt{congestionIndex}.
+
+\section{Libraries Used}
+The backend relies on the standard C11 library, specifically \texttt{stdio.h}, \texttt{stdlib.h}, and \texttt{string.h} for rapid string manipulation and JSON parsing. The Node.js middleware uses \texttt{express} and \texttt{child\_process}. The frontend uses Vanilla JavaScript, HTML5, and CSS3, requiring no external frameworks, ensuring maximum performance.
+
+\section{User Interface Design}
+The user interface features a modern, glassmorphic design. It employs vibrant colors, dynamic animations for traffic flow, and an active, high-visibility emergency override alert banner to improve situational awareness and analytical clarity.
+
+\section{Platform Used for Development}
+The project was developed in a Windows environment using Node.js for the middleware, GCC for the C compiler, and standard web browsers (Chrome/Edge) for frontend testing.
+
+\chapter{OBSERVATIONS WITH RESPECT TO SOCIETY}
+The implementation of intelligent traffic systems fundamentally improves urban life. By reducing commute times, it significantly lowers driver stress and enhances economic productivity. The dynamic handling of emergency vehicles ensures faster response times, directly saving lives. Furthermore, the reduction in idle waiting times at red lights leads to a proportional decrease in vehicle emissions, contributing to cleaner urban air quality.
+
+\chapter{LEGAL AND ETHICAL PERSPECTIVES}
+The system must adhere to strict safety protocols; for example, emergency overrides must not induce sudden crashes, requiring appropriate yellow light transitions. Ethically, the algorithm must not favor wealthier neighborhoods, but rather optimize objectively for traffic volume and fairness (achieved via the starvation module). Data privacy is maintained as the system processes aggregate vehicle counts rather than individual license plates.
+
+\chapter{LIMITATIONS}
+The primary limitation of the current simulation is its reliance on theoretical inputs rather than real-world camera or radar feeds. The deterministic nature of the C backend assumes perfect obedience by drivers, not fully accounting for unpredictable human behavior such as running red lights. Additionally, the simulation currently handles a single isolated intersection rather than a connected grid of multiple synchronized intersections.
+
+\chapter{LEARNING OUTCOMES}
+This project provided profound insights into full-stack architecture, specifically the inter-process communication between a Node.js server and a compiled C executable. We mastered the implementation of stateless deterministic algorithms and memory-safe C programming. Furthermore, the frontend development reinforced advanced CSS layout techniques and asynchronous JavaScript patterns to create a seamless real-time dashboard.
+
+\renewcommand\bibname{REFERENCES}
+\begin{thebibliography}{9}
+\bibitem{traffic1} Federal Highway Administration (FHWA), \emph{Traffic Signal Timing Manual}, 2008.
+\bibitem{cprog} Kernighan, B. W., \& Ritchie, D. M., \emph{The C Programming Language}, Prentice Hall, 1988.
+\bibitem{nodejs} Node.js Documentation, \emph{Child Processes}, 2024.
+\end{thebibliography}
+
+\end{document}
