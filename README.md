@@ -1,408 +1,322 @@
-# \# Intelligent Traffic Control Simulation System
+\# Intelligent Traffic Control Simulation System
 
-# 
 
-# A full-stack \*\*Intelligent Traffic Control Simulation System\*\* designed to simulate traffic conditions and demonstrate adaptive traffic signal management. The project integrates a C-based simulation engine, a Node.js and Express backend, and a responsive web-based dashboard.
 
-# 
+A full-stack traffic management simulation that demonstrates adaptive traffic signal control, congestion monitoring, and intelligent traffic management using C, Node.js, Express.js, and JavaScript.
 
-# The system models traffic conditions at multiple intersections and provides intelligent signal management mechanisms to handle congestion, emergency vehicles, road starvation, deadlocks, accidents, and pedestrian movement.
 
-# 
 
-# \## Project Overview
+\## Overview
 
-# 
 
-# The application follows a three-layer architecture:
 
-# 
+The system simulates traffic conditions across multiple intersections and applies intelligent decision-making mechanisms to improve traffic flow.
 
-# \- \*\*C Programming:\*\* Handles the core traffic simulation and decision-making logic.
 
-# \- \*\*Node.js and Express:\*\* Acts as the backend server, connecting the frontend with the C simulation engine.
 
-# \- \*\*HTML, CSS and JavaScript:\*\* Provides an interactive dashboard to visualize traffic conditions and simulation results.
+It consists of three main components:
 
-# 
 
-# \## System Architecture
 
-# 
+\- \*\*C Simulation Engine:\*\* Processes traffic conditions and implements simulation logic.
 
-# ```text
+\- \*\*Node.js \& Express Backend:\*\* Connects the frontend with the C simulation engine.
 
-# &#x20;       Frontend Dashboard
+\- \*\*Web Dashboard:\*\* Displays traffic conditions, signal states, alerts, and simulation metrics.
 
-# &#x20;      (HTML, CSS, JavaScript)
 
-# &#x20;                |
 
-# &#x20;                | Simulation Request
+\## System Architecture
 
-# &#x20;                v
 
-# &#x20;       Node.js / Express Server
 
-# &#x20;                |
+```text
 
-# &#x20;                | Child Process
+Frontend Dashboard (HTML, CSS, JavaScript)
 
-# &#x20;                v
+&#x20;                 |
 
-# &#x20;        C Simulation Engine
+&#x20;                 v
 
-# &#x20;                |
+&#x20;         Node.js / Express
 
-# &#x20;                | JSON Output
+&#x20;                 |
 
-# &#x20;                v
+&#x20;                 v
 
-# &#x20;       Node.js / Express Server
+&#x20;          C Simulation Engine
 
-# &#x20;                |
+&#x20;                 |
 
-# &#x20;                | Simulation Results
+&#x20;                 v
 
-# &#x20;                v
+&#x20;            JSON Output
 
-# &#x20;       Frontend Dashboard
+&#x20;                 |
 
-# ```
+&#x20;                 v
 
-# 
+&#x20;         Dashboard Updates
 
-# \### How the System Works
+```
 
-# 
 
-# 1\. The user interacts with the dashboard and provides simulation inputs.
 
-# 2\. The frontend sends the simulation request to the Node.js server.
+The frontend sends simulation requests to the Express server. The server executes the C program as a child process, receives its JSON output, and returns the results to the dashboard.
 
-# 3\. The server executes the C simulation program using a child process.
 
-# 4\. The C program processes the traffic conditions and applies the simulation rules.
 
-# 5\. The simulation results are returned in JSON format.
+\## Features
 
-# 6\. The frontend updates the dashboard with the resulting traffic conditions, signals, alerts, and analytics.
 
-# 
 
-# \## Project Structure
+| Feature | Description |
 
-# 
+|---|---|
 
-# ```text
+| Adaptive Signal Control | Adjusts traffic signal allocation based on congestion. |
 
-# TrafficSystem/
+| Emergency Prioritization | Provides priority to ambulances, fire trucks, and VIP vehicles. |
 
-# │
+| Starvation Prevention | Prevents roads from waiting indefinitely. |
 
-# ├── public/
+| Deadlock Detection | Identifies simulated traffic deadlocks and applies recovery logic. |
 
-# │   ├── index.html
+| Accident Simulation | Models the impact of accidents on traffic conditions. |
 
-# │   ├── script.js
+| Pedestrian Simulation | Incorporates pedestrian-related traffic conditions. |
 
-# │   └── style.css
+| Queue Monitoring | Detects queue capacity and spillback conditions. |
 
-# │
+| Interactive Dashboard | Visualizes traffic conditions, metrics, and alerts. |
 
-# ├── server.js
 
-# ├── traffic.c
 
-# ├── package.json
+\## Technologies Used
 
-# ├── package-lock.json
 
-# │
 
-# ├── ARCHITECTURE.md
+| Technology | Application |
 
-# ├── Traffic\_System\_Report.pdf
+|---|---|
 
-# ├── Traffic\_System\_Report.tex
+| C | Traffic simulation engine |
 
-# │
+| Node.js | Backend runtime |
 
-# └── README.md
+| Express.js | Server and API handling |
 
-# ```
+| HTML5 | Webpage structure |
 
-# 
+| CSS3 | Dashboard styling |
 
-# \## Key Features
+| JavaScript | Frontend functionality |
 
-# 
+| JSON | Data exchange |
 
-# \### 1. Adaptive Traffic Signal Control
+| GCC | C compiler |
 
-# Dynamically allocates green signal time based on simulated traffic congestion and road conditions.
 
-# 
 
-# \### 2. Emergency Vehicle Prioritization
+\## Project Structure
 
-# Provides signal priority for emergency vehicles such as:
 
-# \- Ambulances
 
-# \- Fire trucks
+```text
 
-# \- VIP vehicles
+TrafficSystem/
 
-# 
+│
 
-# \### 3. Starvation Prevention
+├── public/
 
-# Identifies roads that have been waiting for extended periods and applies a mechanism to prevent indefinite waiting.
+│   ├── index.html
 
-# 
+│   ├── script.js
 
-# \### 4. Deadlock Detection and Resolution
+│   └── style.css
 
-# Detects simulated traffic deadlock conditions and applies recovery logic to improve traffic flow.
+│
 
-# 
+├── server.js
 
-# \### 5. Accident Simulation
+├── traffic.c
 
-# Models the impact of road accidents on traffic conditions and congestion levels.
+├── package.json
 
-# 
+├── package-lock.json
 
-# \### 6. Pedestrian Simulation
+│
 
-# Incorporates pedestrian-related conditions into the traffic simulation.
+├── ARCHITECTURE.md
 
-# 
+├── Traffic\_System\_Report.pdf
 
-# \### 7. Queue and Spillback Monitoring
+├── Traffic\_System\_Report.tex
 
-# Monitors vehicle queues and identifies potential overflow conditions.
+└── README.md
 
-# 
+```
 
-# \### 8. Interactive Dashboard
 
-# Provides visual representations of traffic conditions, signal states, congestion levels, alerts, and simulation metrics.
 
-# 
+\## Installation and Execution
 
-# \## Technologies Used
 
-# 
 
-# | Technology | Purpose |
+\### Prerequisites
 
-# |---|---|
 
-# | C | Core traffic simulation engine |
 
-# | Node.js | Backend runtime environment |
+\- Node.js and npm
 
-# | Express.js | Server and API handling |
+\- GCC compiler
 
-# | HTML5 | Frontend structure |
+\- Modern web browser
 
-# | CSS3 | Dashboard styling and responsive design |
 
-# | JavaScript | Frontend logic and interactivity |
 
-# | JSON | Communication between application components |
+\### 1. Clone the Repository
 
-# | GCC | Compiling the C program |
 
-# 
 
-# \## Installation and Setup
+```bash
 
-# 
+git clone https://github.com/itsaravinth197/TrafficSystem.git
 
-# \### Prerequisites
+cd TrafficSystem
 
-# 
+```
 
-# Ensure that the following tools are installed:
 
-# 
 
-# \- GCC Compiler
+\### 2. Compile the C Program
 
-# \- Node.js
 
-# \- npm
 
-# \- A modern web browser
+\*\*Windows:\*\*
 
-# 
 
-# \### Step 1: Clone the Repository
 
-# 
+```bash
 
-# ```bash
+gcc -std=c11 -Wall -Wextra -o traffic.exe traffic.c
 
-# git clone https://github.com/itsaravinth197/TrafficSystem.git
+```
 
-# cd TrafficSystem
 
-# ```
 
-# 
+\*\*Linux / macOS:\*\*
 
-# \### Step 2: Compile the C Simulation Engine
 
-# 
 
-# For Windows:
+```bash
 
-# 
+gcc -std=c11 -Wall -Wextra -o traffic traffic.c
 
-# ```bash
+```
 
-# gcc -std=c11 -Wall -Wextra -o traffic.exe traffic.c
 
-# ```
 
-# 
+\### 3. Install Dependencies
 
-# For Linux/macOS:
 
-# 
 
-# ```bash
+```bash
 
-# gcc -std=c11 -Wall -Wextra -o traffic traffic.c
+npm install
 
-# ```
+```
 
-# 
 
-# \### Step 3: Install Dependencies
 
-# 
+\### 4. Start the Server
 
-# ```bash
 
-# npm install
 
-# ```
+```bash
 
-# 
+npm start
 
-# \### Step 4: Start the Server
+```
 
-# 
 
-# ```bash
 
-# npm start
+\### 5. Access the Application
 
-# ```
 
-# 
 
-# \### Step 5: Open the Application
+Open the following URL in your browser:
 
-# 
 
-# Open your browser and navigate to:
 
-# 
+`http://localhost:3000`
 
-# ```text
 
-# http://localhost:3000
 
-# ```
+\## Backend API
 
-# 
 
-# The traffic simulation dashboard should now be accessible locally.
 
-# 
+The frontend communicates with the Node.js server through HTTP requests.
 
-# \## API and Backend Communication
 
-# 
 
-# The Node.js server acts as the communication layer between the frontend and the C simulation engine.
+| Endpoint | Method | Purpose |
 
-# 
+|---|---|---|
 
-# The frontend communicates with the backend through HTTP requests. The server processes simulation inputs, executes the C program, and returns the generated results.
+| `/api/simulate` | POST | Processes traffic simulation requests. |
 
-# 
 
-# The simulation endpoint is:
 
-# 
+The server executes the C simulation engine and returns the resulting simulation data in JSON format.
 
-# ```text
 
-# POST /api/simulate
 
-# ```
+\## Documentation
 
-# 
 
-# The request and response formats depend on the simulation parameters and implementation in the project.
 
-# 
+The complete project report contains the problem statement, system design, implementation details, and project documentation.
 
-# \## Project Documentation
 
-# 
 
-# The detailed project report covers the problem statement, system design, implementation, simulation logic, and other project details.
+\*\*\[View Complete Project Report (PDF)](Traffic\_System\_Report.pdf)\*\*
 
-# 
 
-# \*\*\[View / Download the Complete Project Report](Traffic\_System\_Report.pdf)\*\*
 
-# 
+For additional technical details, refer to \[ARCHITECTURE.md](ARCHITECTURE.md).
 
-# Additional architecture documentation is available in \[`ARCHITECTURE.md`](ARCHITECTURE.md).
 
-# 
 
-# \## Future Enhancements
+\## Future Enhancements
 
-# 
 
-# Possible future improvements include:
 
-# 
+\- Integration with real-time traffic data.
 
-# \- Real-time traffic data integration.
+\- GPS-based traffic monitoring.
 
-# \- GPS-based traffic monitoring.
+\- AI-driven traffic signal optimization.
 
-# \- AI-driven traffic signal optimization.
+\- Live updates using WebSockets.
 
-# \- WebSocket-based live simulation updates.
+\- Advanced traffic analytics and report generation.
 
-# \- More detailed vehicle movement visualization.
 
-# \- Advanced traffic analytics and report generation.
 
-# 
+\## Conclusion
 
-# \## Conclusion
 
-# 
 
-# The Intelligent Traffic Control Simulation System demonstrates how programming concepts, backend integration, and web technologies can be combined to model intelligent traffic management. By incorporating adaptive signal control, emergency prioritization, starvation prevention, deadlock handling, and congestion monitoring, the project provides an interactive environment for understanding traffic control mechanisms.
+The Intelligent Traffic Control Simulation System demonstrates the integration of systems programming and web technologies to model intelligent traffic management. It provides a simulation environment for exploring adaptive signal control, emergency prioritization, congestion handling, and traffic flow optimization.
 
-# 
 
-# \---
 
-# 
+\---
 
-# \*\*Developed as an academic project using C, Node.js, Express.js, HTML, CSS, and JavaScript.\*\*
+
+
+\*Developed as an academic software development project.\*
 
